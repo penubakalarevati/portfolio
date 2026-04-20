@@ -1,0 +1,43 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#0B0B10"/>
+  <g opacity="0.95">
+    <rect x="80" y="120" width="360" height="220" rx="28" fill="#111827"/>
+    <rect x="460" y="120" width="520" height="220" rx="28" fill="#0F172A"/>
+    <rect x="1000" y="120" width="520" height="220" rx="28" fill="#111827"/>
+
+    <rect x="80" y="360" width="520" height="260" rx="28" fill="#0F172A"/>
+    <rect x="620" y="360" width="420" height="260" rx="28" fill="#111827"/>
+    <rect x="1060" y="360" width="460" height="260" rx="28" fill="#0F172A"/>
+
+    <rect x="80" y="640" width="380" height="160" rx="28" fill="#111827"/>
+    <rect x="480" y="640" width="520" height="160" rx="28" fill="#0F172A"/>
+    <rect x="1020" y="640" width="500" height="160" rx="28" fill="#111827"/>
+  </g>
+
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 220) rotate(25) scale(520 360)">
+      <stop stop-color="#22C55E" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 260) rotate(-10) scale(560 380)">
+      <stop stop-color="#F472B6" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#60A5FA" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 620) rotate(0) scale(700 420)">
+      <stop stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="0.6" stop-color="#A78BFA" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <rect width="1600" height="900" fill="url(#g2)"/>
+  <rect width="1600" height="900" fill="url(#g3)"/>
+
+  <text x="92" y="92" fill="#E5E7EB" font-size="28" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+    Placeholder mosaic (replace with your own tiles)
+  </text>
+</svg>
+
