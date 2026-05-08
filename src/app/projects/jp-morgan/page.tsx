@@ -5,7 +5,7 @@ import { JPMorganFinancialDashboardCaseStudy } from "@/components/case-studies/J
 export const metadata: Metadata = {
   title: "Credit Card Pricing & Data Platform — Revati P",
   description:
-    "JP Morgan: pricing and transaction data at scale—dashboards, performance, and analyst-facing workflows during a monolith-to-microservices migration.",
+    "JPMC CCB: credit pricing & data platform—Kafka event streams, Spring Boot microservices, PostgreSQL + JPA-backed REST, and high-performance React dashboards for analysts.",
 };
 
 export default function JPMorganProjectPage() {

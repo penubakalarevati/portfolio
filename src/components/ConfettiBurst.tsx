@@ -36,8 +36,8 @@ export function ConfettiBurst({ active }: { active: boolean }) {
       const kind: Piece["kind"] = i % 4 === 0 ? "balloon" : "confetti";
       out.push({
         left: Math.random() * 100,
-        delay: Math.random() * 0.55,
-        duration: kind === "balloon" ? 2.6 + Math.random() * 1.4 : 1.8 + Math.random() * 1.2,
+        delay: Math.random() * 0.75,
+        duration: kind === "balloon" ? 4.2 + Math.random() * 2.4 : 2.4 + Math.random() * 1.2,
         rotate: (Math.random() * 260 - 130) | 0,
         color: COLORS[(Math.random() * COLORS.length) | 0],
         size: kind === "balloon" ? 10 + ((Math.random() * 12) | 0) : 6 + ((Math.random() * 8) | 0),

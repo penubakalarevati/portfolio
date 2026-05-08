@@ -4,37 +4,70 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 
-function playCelebrationSound() {
+/** Short percussive “blast” — filtered noise + low thump (distinct from mail-client chimes). */
+function playSendBlastSound() {
   try {
     const AudioCtx =
       (window as any).AudioContext || (window as any).webkitAudioContext;
     if (!AudioCtx) return;
 
     const ctx = new AudioCtx();
+    if (ctx.state === "suspended") void ctx.resume();
     const now = ctx.currentTime;
+    const sampleRate = ctx.sampleRate;
+    const dur = 0.34;
+    const n = Math.floor(sampleRate * dur);
+    const buffer = ctx.createBuffer(1, n, sampleRate);
+    const ch = buffer.getChannelData(0);
+    let brown = 0;
+    for (let i = 0; i < n; i++) {
+      const white = Math.random() * 2 - 1;
+      brown = (brown + white * 0.035) * 0.965;
+      const env = 1 - i / n;
+      ch[i] = Math.max(-1, Math.min(1, brown * 3.2 * Math.pow(env, 0.35)));
+    }
 
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-    gain.connect(ctx.destination);
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
 
-    const osc = ctx.createOscillator();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(520, now);
-    osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-    osc.frequency.exponentialRampToValueAtTime(620, now + 0.22);
-    osc.frequency.exponentialRampToValueAtTime(980, now + 0.38);
-    osc.connect(gain);
-    osc.start(now);
-    osc.stop(now + 0.55);
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(3200, now);
+    bp.frequency.exponentialRampToValueAtTime(380, now + 0.14);
+    bp.Q.setValueAtTime(2.4, now);
 
-    // Close to free resources.
-    osc.onended = () => {
+    const gNoise = ctx.createGain();
+    gNoise.gain.setValueAtTime(0, now);
+    gNoise.gain.linearRampToValueAtTime(0.52, now + 0.006);
+    gNoise.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+    noise.connect(bp);
+    bp.connect(gNoise);
+    gNoise.connect(ctx.destination);
+
+    const thump = ctx.createOscillator();
+    thump.type = "sine";
+    thump.frequency.setValueAtTime(108, now);
+    thump.frequency.exponentialRampToValueAtTime(38, now + 0.2);
+    const gThump = ctx.createGain();
+    gThump.gain.setValueAtTime(0, now);
+    gThump.gain.linearRampToValueAtTime(0.42, now + 0.01);
+    gThump.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+    thump.connect(gThump);
+    gThump.connect(ctx.destination);
+
+    noise.start(now);
+    noise.stop(now + dur);
+    thump.start(now);
+    thump.stop(now + 0.22);
+
+    window.setTimeout(() => {
       try {
         ctx.close();
-      } catch {}
-    };
+      } catch {
+        /* ignore */
+      }
+    }, 450);
   } catch {
     // no-op: audio is best-effort
   }
@@ -99,14 +132,14 @@ export function SayHi({
   function onSend() {
     setSent(true);
     setConfetti(true);
-    playCelebrationSound();
-    window.setTimeout(() => setConfetti(false), 2600);
+    playSendBlastSound();
+    window.setTimeout(() => setConfetti(false), 8200);
 
     // Open the user's mail client with the composed message.
-    // This is the simplest "connect" flow without needing a backend.
+    // Slight delay so the blast SFX finishes before the OS mail sound / handoff.
     window.setTimeout(() => {
       window.location.href = mailtoHref;
-    }, 650);
+    }, 1100);
   }
 
   function openPanel() {

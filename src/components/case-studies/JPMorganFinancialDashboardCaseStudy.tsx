@@ -183,18 +183,18 @@ function InteractiveDashboard({ reduceMotion }: { reduceMotion: boolean }) {
         <ul className="mt-4 max-w-3xl list-none space-y-2 text-sm leading-relaxed text-white/78 sm:text-[15px]">
           <li className="flex gap-2">
             <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-cyan-300 to-sky-500 shadow-[0_0_12px_rgba(34,211,238,0.65)]" />
-            One place to slice high-volume customer and transaction data while pricing logic (rates,
-            fees, billing rules) ran behind the API.
+            One place to slice high-volume customer and transaction data—REST read models backed by
+            Spring services fed from Kafka kept pricing, fraud, and billing logic off the browser.
           </li>
           <li className="flex gap-2">
             <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-violet-300 to-fuchsia-500 shadow-[0_0_12px_rgba(167,139,250,0.6)]" />
-            Charts and dense tables stayed in sync with filters so people could scan cohort health,
-            then open a row without losing the cohort context.
+            Charts and dense tables stayed in sync with filters; batched API calls meant cohort, KPI,
+            and exception views re-queried together without redundant payloads.
           </li>
           <li className="flex gap-2">
             <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_0_12px_rgba(251,191,36,0.55)]" />
-            Built as the platform moved from a monolith toward microservices—frontend work was keeping
-            those paths fast and readable while services split.
+            Built while domains split off the monolith—frontend work paired with leaner REST shapes,
+            Postgres-backed list endpoints, and predictable loading as async pipelines matured.
           </li>
         </ul>
 
@@ -474,6 +474,97 @@ function InteractiveDashboard({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
+function DistributedDataArchitectureFlow({ reduceMotion }: { reduceMotion: boolean }) {
+  const steps = [
+    { label: "Transaction event", hint: "Near-real-time card activity" },
+    { label: "Kafka stream", hint: "Async, durable fan-out" },
+    { label: "Microservices", hint: "Spring Boot domains" },
+    { label: "Fraud detection / pricing logic", hint: "Rules, risk, billing runs" },
+    { label: "REST APIs", hint: "Operational read models" },
+    { label: "Dashboard UI", hint: "React cohort & drill-down" },
+  ] as const;
+
+  return (
+    <section className="border-t border-white/[0.06] px-6 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-lg">
+        <Kicker>Distributed path</Kicker>
+        <h2 className="mt-4 font-mono text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          From event to analyst screen
+        </h2>
+        <motion.div
+          initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className={`relative mt-10 overflow-hidden ${glass} px-6 py-6 sm:px-8 sm:py-7`}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(34,211,238,0.1),transparent_55%)]" />
+          <ol className="relative space-y-0">
+            {steps.map((s, i) => (
+              <li key={s.label}>
+                <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-2.5">
+                  <span className="font-mono text-[12px] font-medium tracking-tight text-white/95 sm:text-[13px]">
+                    {s.label}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 sm:text-right">
+                    {s.hint}
+                  </span>
+                </div>
+                {i < steps.length - 1 ? (
+                  <div className="flex justify-center py-0.5" aria-hidden>
+                    <span className="font-mono text-xs text-cyan-400/45">↓</span>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          <p className="relative mt-4 border-t border-cyan-500/20 pt-4 text-center text-[11px] leading-relaxed text-white/55 sm:text-xs">
+            Async processing keeps fraud and pricing decoupled from the UI thread—dashboards re-query
+            REST when cohorts change, not when every Kafka partition ticks.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function DistributedTransactionWorkflowSection({ reduceMotion }: { reduceMotion: boolean }) {
+  const workflowPoints = [
+    "Transaction events publish to Kafka topics; Spring Boot microservices consume them asynchronously for fraud monitoring, repricing, account-activity rollups, and downstream ops signals.",
+    "Ingestion validates schemas before large financial datasets land in PostgreSQL; Spring Data JPA projections and tuned queries back lean REST contracts the dashboards call on demand.",
+    "Operational views stay read-heavy—API efficiency mattered as much as React rendering: pagination, selective fields, and stable list keys kept p95 predictable while fan-out grew.",
+    "The UI stayed honest to distributed timing—loading skeletons, batched refetch, and guarded cutovers when services split so analysts never stared at blank chrome during Kafka or DB pressure.",
+  ] as const;
+
+  return (
+    <section className="border-t border-white/[0.06] px-6 py-14 sm:py-20">
+      <div className="mx-auto max-w-2xl">
+        <Kicker>Backend &amp; data platforms</Kicker>
+        <h2 className="mt-4 font-mono text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          Distributed Transaction &amp; Data Workflow
+        </h2>
+        <motion.div
+          initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
+          className={`relative mt-10 overflow-hidden ${glass} p-6 sm:p-8`}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(167,139,250,0.08),transparent_50%)]" />
+          <ul className="relative space-y-4 text-left text-[11px] leading-relaxed text-white/78 sm:text-sm sm:leading-relaxed">
+            {workflowPoints.map((line) => (
+              <li key={line} className="flex gap-3">
+                <span className="mt-0.5 shrink-0 font-mono text-cyan-400/45">·</span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /** Five beats; copy stays one short line each for scanning. */
 const FLOW_STEPS = [
   { title: "User", hint: "Analyst or ops opens the cohort they own." },
@@ -492,7 +583,7 @@ function InteractionFlow({ reduceMotion }: { reduceMotion: boolean }) {
           User → filter → explore → drill-down → insight
         </h2>
         <ul className="mt-4 max-w-3xl list-none space-y-1.5 text-sm leading-snug text-white/78 sm:text-[15px]">
-          <li>Pick cohort and dates; charts and tables refetch together.</li>
+          <li>Pick cohort and dates; charts and tables refetch together against the same REST snapshot.</li>
           <li>Scan KPIs and volume before touching individual product lines.</li>
           <li>Open a row—pricing or billing detail renders beside the grid, same screen.</li>
         </ul>
@@ -573,8 +664,8 @@ function DataSimplification({ reduceMotion }: { reduceMotion: boolean }) {
         </ul>
         <p className="mt-3 max-w-3xl border-l-2 border-cyan-500/40 pl-4 text-sm leading-relaxed text-white/78 sm:text-[15px]">
           <span className="font-medium text-white">Read left vs right:</span> left is how the data
-          often arrived—overlapping extracts and mismatched keys. Right is the same facts shaped as
-          dashboard primitives so the eye finds the exception first.
+          often arrived—overlapping extracts and mismatched keys before ingestion hardened. Right is
+          the same facts shaped as dashboard primitives so the eye finds the exception first.
         </p>
         <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
           <motion.div
@@ -779,17 +870,19 @@ function PerformanceStrip({ reduceMotion }: { reduceMotion: boolean }) {
           <li className="flex gap-2">
             <span className={`mt-0.5 h-2 w-2 shrink-0 rounded-full ${PERF_ROW_STYLES[0]!.dot}`} />
             Monthly and cycle-close pulls are huge; list endpoints were easy to over-fetch. I paired
-            slimmer response shapes with pagination and column deferral so first paint stayed honest.
+            slimmer REST DTOs and pagination with Spring Data JPA fetch tuning on the service side so
+            Postgres stayed out of N+1 land—first paint stayed honest on the UI.
           </li>
           <li className="flex gap-2">
             <span className={`mt-0.5 h-2 w-2 shrink-0 rounded-full ${PERF_ROW_STYLES[1]!.dot}`} />
             Filter changes were re-rendering whole trees. Memoized chart shells, stable row keys, and
-            batched state updates cut jank when people scrubbed cohorts quickly.
+            batched state updates cut jank when people scrubbed cohorts quickly—same cadence Kafka
+            consumers were catching up downstream.
           </li>
           <li className="flex gap-2">
             <span className={`mt-0.5 h-2 w-2 shrink-0 rounded-full ${PERF_ROW_STYLES[2]!.dot}`} />
-            While services split off the monolith, I kept the UI on predictable loading skeletons so
-            slower upstream nodes did not blank the layout.
+            While services split, Kafka lag and slower nodes surfaced as intermittent delays—I kept
+            skeletons, guarded refetch, and empty states explicit so analysts never lost context.
           </li>
         </ul>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-white/72">
@@ -852,8 +945,8 @@ function PerformanceStrip({ reduceMotion }: { reduceMotion: boolean }) {
           {[
             { t: "Virtualized lists", c: "border-cyan-400/30 bg-cyan-500/15 text-cyan-100/90" },
             { t: "Memoized charts", c: "border-violet-400/30 bg-violet-500/15 text-violet-100/90" },
-            { t: "Leaner API shapes", c: "border-fuchsia-400/30 bg-fuchsia-500/12 text-fuchsia-100/90" },
-            { t: "Guarded cutovers", c: "border-amber-400/30 bg-amber-500/12 text-amber-100/90" },
+            { t: "Lean REST + JPA", c: "border-fuchsia-400/30 bg-fuchsia-500/12 text-fuchsia-100/90" },
+            { t: "Kafka-aware UX", c: "border-amber-400/30 bg-amber-500/12 text-amber-100/90" },
           ].map((chip) => (
             <span
               key={chip.t}
@@ -876,7 +969,7 @@ export function JPMorganFinancialDashboardCaseStudy() {
       <section className="relative px-6 pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-20">
         <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-64 max-w-3xl bg-[radial-gradient(ellipse_at_50%_0%,rgba(34,211,238,0.12),transparent_58%),radial-gradient(ellipse_at_20%_40%,rgba(167,139,250,0.08),transparent_50%)]" />
         <div className="relative mx-auto max-w-4xl text-center">
-          <Kicker>JPMorganChase</Kicker>
+          <Kicker>JPMorganChase · CCB</Kicker>
           <motion.h1
             initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -892,17 +985,23 @@ export function JPMorganFinancialDashboardCaseStudy() {
             className="mx-auto mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
           >
             <span className="text-white/88">
-              Analyst and ops dashboards on large cardholder and transaction sets—
+              Consumer &amp; Community Banking: analyst and ops dashboards on massive cardholder and
+              transaction volumes—pricing, fraud monitoring, and account-activity signals—
             </span>
             <span className="bg-gradient-to-r from-cyan-200/95 via-violet-200/90 to-amber-200/90 bg-clip-text text-transparent">
-              pricing and billing logic behind the services
+              powered by Spring Boot microservices, Kafka streams, and PostgreSQL
             </span>
             <span className="text-white/88">
-              —while that stack moved from monolith toward microservices.
+              {" "}
+              behind REST APIs. I owned the React experience—filters, drill-downs, and rendering that
+              stayed fast while that stack moved from monolith toward distributed services.
             </span>
           </motion.p>
         </div>
       </section>
+
+      <DistributedDataArchitectureFlow reduceMotion={reduceMotion} />
+      <DistributedTransactionWorkflowSection reduceMotion={reduceMotion} />
 
       <InteractiveDashboard reduceMotion={reduceMotion} />
       <InteractionFlow reduceMotion={reduceMotion} />
@@ -911,8 +1010,8 @@ export function JPMorganFinancialDashboardCaseStudy() {
 
       <footer className="mx-auto max-w-4xl px-6 pb-20 pt-12 text-center sm:pb-24">
         <p className="mx-auto max-w-xl bg-gradient-to-r from-cyan-200/90 via-white/80 to-amber-200/85 bg-clip-text font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-transparent">
-          Pricing &amp; billing analytics · dense tables · filter + drill-down UX · front-end
-          performance on large lists
+          React dashboards · Kafka + Spring services · Postgres-backed REST · performance at financial
+          scale
         </p>
       </footer>
     </div>

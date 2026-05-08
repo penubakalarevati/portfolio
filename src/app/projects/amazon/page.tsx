@@ -5,7 +5,7 @@ import { AmazonSecurityPlatformCaseStudy } from "@/components/case-studies/Amazo
 export const metadata: Metadata = {
   title: "AI-Powered Security Insights Platform — Revati P",
   description:
-    "Conversational security insights: structured AI output, streaming UI, and a calmer analyst workflow.",
+    "Health Security AI platform: API Gateway, Lambda RAG orchestration, retrieval & embeddings, Bedrock/SageMaker inference, CDK and CloudWatch — plus conversational structured UX.",
 };
 
 export default function AmazonProjectPage() {

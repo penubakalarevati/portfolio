@@ -158,7 +158,7 @@ function SolutionVisual({ reduceMotion }: { reduceMotion: boolean }) {
         </div>
       </div>
       <p className="absolute bottom-0 left-0 right-0 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-200/55 sm:text-[11px]">
-        Streaming · structured blocks · live API
+        Streaming · structured blocks · Lambda-orchestrated path
       </p>
     </div>
   );
@@ -168,7 +168,7 @@ function ImpactVisual() {
   return (
     <div className="mt-2 flex h-40 flex-col justify-end gap-3 sm:h-44">
       <div className="flex flex-wrap gap-2">
-        {["Faster decisions", "Fewer hops", "Clearer signal", "Snappier UI"].map((t) => (
+        {["Faster decisions", "Fewer hops", "Clearer signal", "End-to-end flow"].map((t) => (
           <span
             key={t}
             className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 font-mono text-[10px] text-emerald-50/90 shadow-[0_0_20px_-6px_rgba(52,211,153,0.45)] sm:text-[11px]"
@@ -331,6 +331,99 @@ function BeforeAfterExperience({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
+function SystemArchitectureFlow({ reduceMotion }: { reduceMotion: boolean }) {
+  const steps = [
+    { label: "User query", hint: "Natural language in the thread" },
+    { label: "API Gateway", hint: "Auth, routing, throttling" },
+    { label: "Lambda services", hint: "RAG orchestration & API steps" },
+    { label: "Document retrieval", hint: "Chunked security corpora" },
+    { label: "Embedding search", hint: "Vectors, ranking, context pack" },
+    { label: "Bedrock / SageMaker", hint: "Context-aware inference" },
+    { label: "Structured UI response", hint: "Streaming blocks in-product" },
+  ] as const;
+
+  return (
+    <div className="mx-auto max-w-lg">
+      <SectionIntro
+        kicker="System flow"
+        title="From query to structured answer"
+        className="mb-10 sm:mb-12"
+      />
+      <motion.div
+        initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-10%" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className={`${glass} relative overflow-hidden px-6 py-6 sm:px-8 sm:py-7`}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(56,189,248,0.12),transparent_55%)]" />
+        <ol className="relative space-y-0">
+          {steps.map((s, i) => (
+            <li key={s.label}>
+              <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-2.5">
+                <span className="font-mono text-[12px] font-medium tracking-tight text-white/95 sm:text-[13px]">
+                  {s.label}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 sm:text-right">
+                  {s.hint}
+                </span>
+              </div>
+              {i < steps.length - 1 ? (
+                <div
+                  className="flex justify-center py-0.5"
+                  aria-hidden
+                >
+                  <span className="font-mono text-xs text-cyan-400/45">↓</span>
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+        <p className="relative mt-4 border-t border-white/[0.08] pt-4 text-center text-[11px] leading-relaxed text-white/45 sm:text-xs">
+          Same vertical path every turn — gateway, compute, retrieval, model — then a response the
+          conversational UI can scan while streams are still open.
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+function RagBackendWorkflowSection({ reduceMotion }: { reduceMotion: boolean }) {
+  const workflowPoints = [
+    "Queries enter through API Gateway and fan into Lambda handlers that own RAG orchestration: chunking, embedding generation, and scalable retrieval before any LLM call.",
+    "Document retrieval and embedding search are explicit stages — context packs are assembled, then Bedrock or SageMaker runs inference for grounded, security-aware answers.",
+    "Structured payloads stream back to the frontend; the conversational UI maps them to summaries, highlights, and citations with state that tracks orchestration, not just tokens.",
+    "CDK-defined stacks keep API-driven workflows repeatable across environments; CloudWatch metrics and logs tie retrieval quality, cold starts, and errors to what users feel in latency and partial responses.",
+  ] as const;
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <SectionIntro
+        kicker="Backend & retrieval"
+        title="RAG & Backend Workflow"
+        className="mb-10 sm:mb-12"
+      />
+      <motion.div
+        initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-10%" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
+        className={`${glass} relative overflow-hidden px-6 py-7 sm:px-8 sm:py-8`}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(167,139,250,0.08),transparent_50%)]" />
+        <ul className="relative space-y-4 text-left text-[11px] leading-relaxed text-white/55 sm:text-sm sm:leading-relaxed">
+          {workflowPoints.map((line) => (
+            <li key={line} className="flex gap-3">
+              <span className="mt-0.5 shrink-0 font-mono text-cyan-400/45">·</span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </div>
+  );
+}
+
 function AiTransformPanels({ reduceMotion }: { reduceMotion: boolean }) {
   const raw = `{"status":"partial","entities":[{"id":null,"sev":"?","ctx":"auth pipeline","notes":"latency spike observed cross-region but inconclusive without join on…`;
 
@@ -381,6 +474,9 @@ function AiTransformPanels({ reduceMotion }: { reduceMotion: boolean }) {
                 <li className="flex gap-2">
                   <span className="text-cyan-300/70">·</span> Suggested join: auth + edge metrics
                 </li>
+                <li className="flex gap-2">
+                  <span className="text-cyan-300/70">·</span> 3 retrieved segments · policy + metrics cited
+                </li>
               </ul>
             </div>
             <div className="rounded-2xl border border-violet-400/30 bg-violet-500/12 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
@@ -400,6 +496,13 @@ function AiTransformPanels({ reduceMotion }: { reduceMotion: boolean }) {
           </div>
         </motion.div>
       </div>
+      <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-white/55 sm:mt-12">
+        I partnered on API contracts and payload shapes so streaming tokens could land as stable UI —
+        partial responses, retries, and low-confidence states that mirror Lambda-orchestrated stages
+        behind API Gateway. For RAG, that meant types for retrieval metadata (chunk ids, scores,
+        source scopes) so summaries and highlights stayed correct when ranking or context windows
+        shifted — including after deployment-integrated model and artifact updates.
+      </p>
     </div>
   );
 }
@@ -407,9 +510,9 @@ function AiTransformPanels({ reduceMotion }: { reduceMotion: boolean }) {
 function MetricsRow({ reduceMotion }: { reduceMotion: boolean }) {
   const items = [
     { value: "~30%", label: "Faster perceived responsiveness" },
-    { value: "1 flow", label: "Replaced multi-screen navigation" },
-    { value: "Readable", label: "AI output structured for fast scanning" },
-    { value: "Live", label: "Streaming + API-backed insights" },
+    { value: "1 flow", label: "Query to insight without dashboard hops" },
+    { value: "RAG", label: "Retrieval, embeddings, then grounded model output" },
+    { value: "Stack-aware", label: "UI tied to Gateway, Lambda & stream health end to end" },
   ];
 
   return (
@@ -483,7 +586,7 @@ export function AmazonSecurityPlatformCaseStudy() {
       <section className="relative overflow-hidden px-6 pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pb-36 lg:pt-20">
         <HeroGlow />
         <div className="relative mx-auto max-w-4xl text-center">
-          <Eyebrow>Amazon · Security insights</Eyebrow>
+          <Eyebrow>Amazon · Health Security</Eyebrow>
           <motion.h1
             initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -500,8 +603,12 @@ export function AmazonSecurityPlatformCaseStudy() {
             transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-10 max-w-xl text-base leading-relaxed text-white/50 sm:text-lg sm:leading-relaxed"
           >
-            A fragmented dashboard workflow became one conversational surface — with structured
-            AI output, streaming feedback, and visibility into system behavior.
+            Engineers and analysts on Health Security needed a faster path from question to signal —
+            anomalies, vulnerabilities, and system behavior without dashboard sprawl. I helped ship
+            retrieval-augmented flows: API Gateway and Lambda coordinate document retrieval and
+            embedding search before Bedrock or SageMaker backed generation grounds each answer.
+            The product stays chat-first — structured streaming and backend-aware state across the
+            full path.
           </motion.p>
         </div>
       </section>
@@ -539,7 +646,7 @@ export function AmazonSecurityPlatformCaseStudy() {
             </FlowStage>
             <FlowStage
               label="02 — Solution"
-              title="Chat-first, structured, real-time"
+              title="One thread, orchestrated end to end"
               delay={0.1}
               reduceMotion={reduceMotion}
               tone="solution"
@@ -559,20 +666,31 @@ export function AmazonSecurityPlatformCaseStudy() {
         </div>
       </section>
 
+      <section className="border-t border-white/[0.06] px-6 py-16 sm:py-20 lg:py-24">
+        <SystemArchitectureFlow reduceMotion={reduceMotion} />
+      </section>
+
+      <section className="border-t border-white/[0.06] px-6 py-14 sm:py-16 lg:py-20">
+        <RagBackendWorkflowSection reduceMotion={reduceMotion} />
+      </section>
+
       <section className="border-t border-white/[0.06] px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <Eyebrow>Signal layer</Eyebrow>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/60">
-              Model behavior and system health surfaced quietly — not another dashboard.
+              When answers are RAG-driven, analysts need to trust retrieval as much as the model.
+              Chunk relevance, stream integrity, and confidence stay visible — in sync with the
+              latency and error signals teams already watch in CloudWatch. Still not another busy
+              dashboard.
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {(
               [
                 {
-                  label: "Latency envelope",
-                  w: "72%",
+                  label: "Retrieval relevance",
+                  w: "76%",
                   card: "border-sky-400/40 bg-gradient-to-br from-sky-500/20 via-cyan-950/50 to-zinc-950/60 shadow-[0_0_48px_-12px_rgba(56,189,248,0.35)]",
                   track: "bg-sky-950/80",
                   bar: "from-sky-300 via-cyan-300 to-sky-400",
@@ -630,7 +748,7 @@ export function AmazonSecurityPlatformCaseStudy() {
 
       <footer className="mx-auto max-w-5xl px-6 pb-24 pt-20 text-center sm:pb-28 sm:pt-28">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/30">
-          UI engineering · AI systems · production UX
+          Product UI · RAG &amp; orchestration · AWS (Gateway, Lambda, Bedrock)
         </p>
       </footer>
     </div>

@@ -31,10 +31,12 @@ export default function Home() {
                     <span className="block">i&apos;m</span>
                     <span className="block">revati.</span>
                   </h1>
-                  <p className="mt-6 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
-                    I&apos;m a Frontend Engineer focused on UI/UX for AI-driven systems. I design and build
-                    intuitive interfaces for AI workflows — with usability, performance, and real-world
-                    edge cases in mind.
+                  <p className="mt-5 max-w-2xl font-mono text-sm leading-snug tracking-tight text-white/75 sm:text-base sm:leading-snug">
+                    Full Stack Software Engineer focused on AI-powered applications &amp; distributed systems
+                  </p>
+                  <p className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
+                    I build end-to-end products: APIs, data layers, and interfaces for AI-driven workflows.
+                    I care about reliability, performance, and clear UX from prototype to production.
                   </p>
                 </Reveal>
 

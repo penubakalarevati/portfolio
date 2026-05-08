@@ -8,9 +8,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Revati P — Frontend Engineer (UI/UX, AI-powered Interfaces)",
+  title:
+    "Revati P — Full Stack Software Engineer focused on AI-powered applications & distributed systems",
   description:
-    "Frontend (UI/UX) + AI Engineer portfolio: AI chat experiences, dashboards, and user-centric interfaces for AI-driven systems.",
+    "Software engineer portfolio: full-stack development, AI systems, chat experiences, dashboards, and production-ready interfaces.",
 };
 
 export default function RootLayout({
