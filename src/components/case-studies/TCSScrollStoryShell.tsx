@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { motion, useScroll, useTransform, type Transition } from "framer-motion";
+import { playTcsCarCollisionSound } from "@/lib/tcsCarCollisionSound";
 
 /** Side-view sedan: wheels + cabin read as a car; warm vs cool paint. */
 function SideViewCar({ tone, flip }: { tone: "warm" | "cool"; flip?: boolean }) {
@@ -129,6 +130,18 @@ export function TCSScrollStoryShell({
   const p = scrollYProgress;
 
   const rm = reduceMotion;
+  const collisionSoundPlayed = useRef(false);
+
+  useEffect(() => {
+    if (rm) return;
+    if (collisionSoundPlayed.current) return;
+    const ms = Math.round(IMPACT_AT * 1000);
+    const id = window.setTimeout(() => {
+      collisionSoundPlayed.current = true;
+      playTcsCarCollisionSound();
+    }, ms);
+    return () => window.clearTimeout(id);
+  }, [rm]);
 
   const heroScale = useTransform(p, [0, 0.42, 0.85, 1], rm ? [1, 1, 1, 1] : [1, 0.94, 0.86, 0.82]);
   const heroY = useTransform(p, [0, 1], rm ? [0, 0] : [0, 96]);
